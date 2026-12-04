@@ -233,3 +233,23 @@ python main.py
 ```
 
 > A funcionalidade **Abrir resultado** utiliza recursos do Windows. Esta versão do projeto foi desenvolvida para esse sistema operacional.
+
+## Validação isolada
+
+A entrada usa somente a coluna A, com cabeçalho exato `SKU`; demais colunas são ignoradas.
+A existência de cada caminho de foto (inclusive ausências) é consultada uma vez por
+execução de `processar_dados`. Uma nova execução consulta os arquivos novamente.
+As variantes S/M não precisam ser sequenciais nem ter limite numérico.
+
+Execute os testes sem acessar fotos reais:
+
+```bash
+uv run --with pandas --with openpyxl python -m unittest discover -s testes -p "test_*.py" -v
+uvx ruff check --select E9,F63,F7,F82 services testes/test_sku_cache.py
+```
+
+Os testes usam planilhas e fotos vazias temporárias e verificam existência, não conteúdo
+visual. O script legado `testes/testes_backend.py` depende de uma pasta `FOTOS` e de
+planilha no diretório corrente; não é uma suíte isolada e não deve ser usado contra
+dados reais para esta validação. Não foram validados rede de fotos, desempenho de
+produção nem interface gráfica.
