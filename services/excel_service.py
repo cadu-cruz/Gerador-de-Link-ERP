@@ -9,7 +9,8 @@ def ler_planilha(caminho):
     
     dados = pd.read_excel(
         arquivo,
-    dtype={"SKU": "string"}
+        usecols="A",
+        dtype={"SKU": "string"}
     )
 
     if "SKU" not in dados.columns:
